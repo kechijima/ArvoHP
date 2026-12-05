@@ -355,6 +355,19 @@ h1,h2,h3,p{margin:0}
 .fs-option .ptable{margin-top:8px}
 .fs-price .btn{grid-column:1/-1}
 
+
+/* ---------- 講師紹介 ---------- */
+.staff-sec{background:var(--cream-2)}
+.staff{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.member{display:grid;grid-template-columns:180px 1fr;gap:22px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--line);align-items:start}
+.member-photo{border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--cream-2)}
+.member-photo img{width:100%;height:100%;object-fit:cover}
+.member h3{font-family:var(--serif);font-size:23px;line-height:1.5}
+.member-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.member-tags li{font-size:14px;font-weight:700;color:var(--accent-dp);background:#fff4ea;border-radius:999px;padding:2px 12px}
+.member p{font-size:16px;color:var(--ink-soft);line-height:1.85;margin-top:10px}
+.member p b{display:block;color:var(--ink);font-size:16px}
+
 /* ---------- 固定CTA（スマホ） ---------- */
 .fix-cta{display:none}
 
@@ -410,6 +423,7 @@ h1,h2,h3,p{margin:0}
   .about-img{aspect-ratio:16/11}
   .voices{grid-template-columns:1fr}
   .fs-support,.fs-price{grid-template-columns:1fr}
+  .staff{grid-template-columns:1fr}
   .fs-option{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
   .result{position:static}
   .fix-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .35s ease}
@@ -422,6 +436,8 @@ h1,h2,h3,p{margin:0}
   .sp{display:inline}
   .steps,.reasons{grid-template-columns:1fr}
   .gallery{gap:10px}
+  .member{grid-template-columns:1fr;padding:18px}
+  .member-photo{max-width:260px;width:100%;margin-inline:auto}
   .gallery figcaption{font-size:14px;left:8px;bottom:8px;padding:3px 10px}
   .fs-worries li{font-size:15px;padding:8px 16px}
   .btn{width:100%}
