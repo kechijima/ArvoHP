@@ -8,7 +8,36 @@
         "**/.*",
         "**/node_modules/**",
         "src/**",
-        "tools/**"
+        "tools/**",
+        "fasting-site/**"
+      ],
+      "cleanUrls": true,
+      "headers": [
+        {
+          "source": "**/*.@(webp|png|jpg|svg|ico)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=604800"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(css|js)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "fasting",
+      "public": "fasting-site",
+      "ignore": [
+        "**/.*"
       ],
       "cleanUrls": true,
       "headers": [
