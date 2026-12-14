@@ -17,6 +17,7 @@ src/page.html（共通テンプレート）から、ファーストビューだ�
 
 使い方:  python3 tools/build.py
 """
+import hashlib
 import html as htmllib
 import re
 from pathlib import Path
@@ -101,6 +102,16 @@ def add_phrase_breaks(doc: str) -> str:
     return "".join(out)
 
 
+def bust_cache(doc: str, base: Path) -> str:
+    """css/js の読み込みに内容のハッシュを付け、更新時にブラウザのキャッシュを使わせない."""
+    for rel in ("css/style.css", "js/main.js"):
+        f = base / rel
+        if f.exists():
+            v = hashlib.md5(f.read_bytes()).hexdigest()[:8]
+            doc = re.sub(rf'"{re.escape(rel)}(\?v=[0-9a-f]+)?"', f'"{rel}?v={v}"', doc)
+    return doc
+
+
 def main():
     tpl = (ROOT / "src" / "page.html").read_text(encoding="utf-8")
     for name, v in PAGES.items():
@@ -110,11 +121,14 @@ def main():
                 val = "\n".join(f"      <li>{CHECK}{c}</li>" for c in val)
             html = html.replace("{{" + key + "}}", str(val))
         assert "{{" not in html, f"{name}: 未置換のプレースホルダがあります"
-        (ROOT / name).write_text(add_phrase_breaks(html), encoding="utf-8")
+        (ROOT / name).write_text(bust_cache(add_phrase_breaks(html), ROOT), encoding="utf-8")
         print("built", name)
     fasting = (ROOT / "src" / "fasting.html").read_text(encoding="utf-8")
-    (ROOT / "fasting-site" / "index.html").write_text(add_phrase_breaks(fasting), encoding="utf-8")
+    (ROOT / "fasting-site" / "index.html").write_text(bust_cache(add_phrase_breaks(fasting), ROOT / "fasting-site"), encoding="utf-8")
     print("built fasting-site/index.html")
+    links = ROOT / "links.html"  # 手書きのページは読み込みのバージョンだけ更新
+    links.write_text(bust_cache(links.read_text(encoding="utf-8"), ROOT), encoding="utf-8")
+    print("updated links.html")
 
 
 if __name__ == "__main__":
