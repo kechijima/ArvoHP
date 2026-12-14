@@ -5,7 +5,12 @@
   "targets": {
     "arvo-4ef22": {
       "hosting": {
-        "fitness": ["arvo-fitness"]
+        "fitness": [
+          "arvo-fitness"
+        ],
+        "fasting": [
+          "fast-fasting-fitness"
+        ]
       }
     }
   }

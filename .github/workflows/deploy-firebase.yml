@@ -1,4 +1,4 @@
-name: Deploy to Firebase Hosting (arvo-fitness)
+name: Deploy to Firebase Hosting
 
 on:
   push:
@@ -6,15 +6,28 @@ on:
   workflow_dispatch:
 
 jobs:
-  deploy:
+  # ARVO HP → https://arvo-fitness.web.app
+  deploy-fitness:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ARVO_4EF22 }}
           projectId: arvo-4ef22
           target: fitness
+          channelId: live
+
+  # パルスファスティング → https://fast-fasting-fitness.web.app
+  deploy-fasting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ARVO_4EF22 }}
+          projectId: arvo-4ef22
+          target: fasting
           channelId: live
