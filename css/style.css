@@ -41,6 +41,13 @@ h1,h2,h3,p{margin:0}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:12px 18px;border-radius:999px}
 .sp{display:none}
 
+
+/* ---------- 改行（文節単位） ----------
+   tools/build.py が文節の切れ目に <wbr> を入れるので、それ以外では改行しない */
+body{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,.lead,.catch,figcaption{text-wrap:balance}
+p,li{text-wrap:pretty}
+
 /* ---------- 見出し ---------- */
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:17px;letter-spacing:.12em;color:var(--accent-dp)}
 .eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
@@ -126,6 +133,7 @@ h1,h2,h3,p{margin:0}
 .result{position:sticky;top:110px;background:var(--cream-2);border-radius:28px;padding:clamp(28px,4vw,44px)}
 .result .count{font-family:var(--en);font-weight:800;font-size:52px;line-height:1;color:var(--accent-dp)}
 .result .count small{font-family:var(--font);font-size:15px;color:var(--ink-soft);margin-left:8px;letter-spacing:.08em}
+.result h3,.result p{word-break:normal}
 .result h3{font-family:var(--serif);font-size:23px;margin-top:20px;line-height:1.6}
 .result p{color:var(--ink-soft);margin-top:12px;font-size:16px}
 .result .btn-row{margin-top:26px}
@@ -203,7 +211,7 @@ h1,h2,h3,p{margin:0}
 .bring span{font-size:16px;color:var(--ink-soft)}
 
 /* ---------- 料金 ---------- */
-.price-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.price-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .pcard{background:#fff;border-radius:28px;padding:clamp(28px,4vw,44px);box-shadow:var(--shadow)}
 .pcard .tag{font-weight:700;font-size:16px;letter-spacing:.08em;color:var(--accent-dp)}
 .pcard h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,29px);margin-top:6px}
@@ -220,8 +228,8 @@ h1,h2,h3,p{margin:0}
 .ptable td small{font-family:var(--font);font-size:15px}
 .pcard .btn{margin-top:28px}
 .group-plans{display:grid;gap:12px;margin-top:22px}
-.gplan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-radius:18px;background:var(--cream)}
-.gplan b{font-size:18px}
+.gplan{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:20px 24px;border-radius:18px;background:var(--cream)}
+.gplan b{font-size:18px;white-space:nowrap}
 .gplan span{display:block;font-size:15px;color:var(--ink-soft)}
 .gplan .v{font-family:var(--en);font-weight:800;font-size:26px;white-space:nowrap;line-height:1.2}
 .gplan .v small{font-family:var(--font);font-size:15px}
@@ -401,7 +409,7 @@ h1,h2,h3,p{margin:0}
   .nav .btn{margin-top:16px;border:0;justify-content:space-between}
   .menu-btn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--brown);color:#fff;cursor:pointer}
   .menu-btn svg{width:24px;height:24px}
-  .hero-grid,.about-grid,.check-grid,.night-grid,.lessons,.price-grid,.smile-grid,.cta-box,.access-grid{grid-template-columns:1fr}
+  .hero-grid,.about-grid,.check-grid,.night-grid,.lessons,.price-grid,.smile-grid,.cta-box,.access-grid{grid-template-columns:minmax(0,1fr)}
   /* スマホ：見出し〜説明文だけ写真に重ね、体験価格・ボタンは写真の下に */
   .hero{padding:0 0 48px;background:var(--cream)}
   .hero-grid{display:block;position:relative;width:100%;padding:0}
@@ -440,7 +448,12 @@ h1,h2,h3,p{margin:0}
   .member-photo{max-width:260px;width:100%;margin-inline:auto}
   .gallery figcaption{font-size:14px;left:8px;bottom:8px;padding:3px 10px}
   .fs-worries li{font-size:15px;padding:8px 16px}
-  .btn{width:100%}
+  .btn{width:100%;gap:10px;padding-left:20px}
+  .btn--line .ico{width:24px;height:24px}
+  .hours{padding:24px 18px}
+  .pcard,.cta-card,.wh-card{padding:24px 18px}
+  .btn--lg{font-size:16px;padding-left:20px;letter-spacing:.02em}
+  .btn .chip{width:38px;height:38px}
   .btn-row{flex-direction:column}
   .faq summary{font-size:17px;padding:20px}
   .faq .a{padding:0 20px 22px}
@@ -452,4 +465,8 @@ h1,h2,h3,p{margin:0}
   .hero-chips li{font-size:14px}
   .reason{grid-template-columns:1fr}
   .reason .n{grid-row:auto;font-size:28px}
+}
+@media (max-width:340px){
+  .btn .chip{display:none}
+  .btn{justify-content:center;padding:8px 16px}
 }
