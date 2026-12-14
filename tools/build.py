@@ -8,9 +8,20 @@ src/page.html（共通テンプレート）から、ファーストビューだ�
   30s40s.html  ② 30〜40代向けパターン  https://arvo-fitness.web.app/30s40s
   50s.html     ③ 50代以上向けパターン  https://arvo-fitness.web.app/50s
 
+  fasting-site/index.html  パルスファスティング  https://fast-fasting-fitness.web.app/
+                           （元ファイル: src/fasting.html）
+
+日本語の文章は BudouX（pip install budoux）で文節ごとに区切り、
+文節の切れ目にだけ <wbr> を入れます。CSS の word-break:keep-all と組み合わせて、
+「コントロー｜ル」のような単語の途中での改行を防ぎます。
+
 使い方:  python3 tools/build.py
 """
+import html as htmllib
+import re
 from pathlib import Path
+
+import budoux
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = '<svg aria-hidden="true"><use href="#i-check"/></svg>'
@@ -55,6 +66,41 @@ PAGES = {
 }
 
 
+JP = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uff01-\uff5e]")
+SKIP = {"head", "script", "style", "svg", "title", "textarea"}
+_parser = budoux.load_default_japanese_parser()
+
+
+def add_phrase_breaks(doc: str) -> str:
+    """本文中の日本語テキストの文節の切れ目に <wbr> を入れる."""
+    out, stack = [], []
+    for part in re.split(r"(<!--.*?-->|<[^>]+>)", doc, flags=re.S):
+        if part.startswith("<!--"):
+            out.append(part)
+            continue
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m:
+                name = m.group(2).lower()
+                if name in SKIP:
+                    if m.group(1):
+                        if stack and stack[-1] == name:
+                            stack.pop()
+                    elif not part.endswith("/>"):
+                        stack.append(name)
+            out.append(part)
+            continue
+        if stack or not JP.search(part):
+            out.append(part)
+            continue
+        lead = part[: len(part) - len(part.lstrip())]
+        trail = part[len(part.rstrip()):]
+        text = htmllib.unescape(part.strip())
+        phrases = _parser.parse(text)
+        out.append(lead + "<wbr>".join(htmllib.escape(p, quote=False) for p in phrases) + trail)
+    return "".join(out)
+
+
 def main():
     tpl = (ROOT / "src" / "page.html").read_text(encoding="utf-8")
     for name, v in PAGES.items():
@@ -64,8 +110,11 @@ def main():
                 val = "\n".join(f"      <li>{CHECK}{c}</li>" for c in val)
             html = html.replace("{{" + key + "}}", str(val))
         assert "{{" not in html, f"{name}: 未置換のプレースホルダがあります"
-        (ROOT / name).write_text(html, encoding="utf-8")
+        (ROOT / name).write_text(add_phrase_breaks(html), encoding="utf-8")
         print("built", name)
+    fasting = (ROOT / "src" / "fasting.html").read_text(encoding="utf-8")
+    (ROOT / "fasting-site" / "index.html").write_text(add_phrase_breaks(fasting), encoding="utf-8")
+    print("built fasting-site/index.html")
 
 
 if __name__ == "__main__":
