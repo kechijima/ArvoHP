@@ -52,7 +52,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- 改行（文節単位） ----------
    tools/build.py が文節の切れ目に <wbr> を入れるので、それ以外では改行しない */
-body{word-break:keep-all;overflow-wrap:anywhere}
+body{word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,h4,.lead,.catch,figcaption{text-wrap:balance}
 p,li{text-wrap:pretty}
 
@@ -233,7 +233,7 @@ p,li{text-wrap:pretty}
 
 /* レスポンシブ */
 @media (max-width:900px){
-  .hero .wrap,.app,.price-grid,.counsel-box{grid-template-columns:1fr}
+  .hero .wrap,.app,.price-grid,.counsel-box{grid-template-columns:minmax(0,1fr)}
   .hero-phones{max-width:440px;width:100%;margin-inline:auto}
   .pillars,.months,.benefits{grid-template-columns:1fr}
   .flow4{grid-template-columns:1fr 1fr}
@@ -261,6 +261,7 @@ p,li{text-wrap:pretty}
 }
 @media (max-width:340px){
   .h2{font-size:20px}
+  .hero h1{font-size:27px}
   .btn .chip{display:none}
   .btn{justify-content:center;padding:8px 16px}
 }
